@@ -15,6 +15,7 @@ import {
 } from '../types';
 import { LucideIcon } from './LucideIcon';
 import { ReceiptScanner } from './ReceiptScanner';
+import { ModernSelect } from './ModernSelect';
 import { APP_CATEGORY_META } from '../utils/connectedApps';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../utils/mockData';
 import { formatAmount } from '../utils/currency';
@@ -443,10 +444,10 @@ export const AppCollectorModal: React.FC<AppCollectorModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.97, y: 10 }}
           transition={{ duration: 0.16 }}
-          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden"
+          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-4xl h-[84vh] max-h-[780px] flex flex-col overflow-hidden"
         >
           {/* Modal Header */}
-          <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4">
+          <div className="px-6 py-4 shrink-0 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                 <LucideIcon name="Smartphone" size={20} />
@@ -476,13 +477,13 @@ export const AppCollectorModal: React.FC<AppCollectorModalProps> = ({
             </button>
           </div>
 
-          {/* Primary Navigation Tabs */}
-          <div className="px-6 pt-3 pb-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex items-center gap-2 overflow-x-auto">
+          {/* Primary Navigation Tabs (Fixed Height) */}
+          <div className="h-14 shrink-0 px-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex items-center gap-2 overflow-x-auto">
             <button
               id="modal-tab-collect"
               type="button"
               onClick={() => setActiveTab('collect')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+              className={`h-9 px-3.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'collect'
                   ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs border border-slate-200/80 dark:border-slate-700'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -501,7 +502,7 @@ export const AppCollectorModal: React.FC<AppCollectorModalProps> = ({
               id="modal-tab-permissions"
               type="button"
               onClick={() => setActiveTab('permissions')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+              className={`h-9 px-3.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'permissions'
                   ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs border border-slate-200/80 dark:border-slate-700'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -515,7 +516,7 @@ export const AppCollectorModal: React.FC<AppCollectorModalProps> = ({
               id="modal-tab-add"
               type="button"
               onClick={() => setActiveTab('add')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+              className={`h-9 px-3.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'add'
                   ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs border border-slate-200/80 dark:border-slate-700'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -770,17 +771,15 @@ export const AppCollectorModal: React.FC<AppCollectorModalProps> = ({
 
                             <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                               {/* Editable Ledger Category */}
-                              <select
-                                value={row.category}
-                                onChange={(e) => handleRowCategoryChange(row.tempId, e.target.value)}
-                                className="px-2 py-1 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-700 dark:text-slate-300"
-                              >
-                                {LEDGER_CATEGORIES.map((c) => (
-                                  <option key={c} value={c}>
-                                    {c}
-                                  </option>
-                                ))}
-                              </select>
+                              <div className="w-40 shrink-0">
+                                <ModernSelect
+                                  size="sm"
+                                  ariaLabel="Ledger category"
+                                  value={row.category}
+                                  onChange={(val) => handleRowCategoryChange(row.tempId, val)}
+                                  options={LEDGER_CATEGORIES}
+                                />
+                              </div>
 
                               {/* Amount */}
                               <span
@@ -1191,33 +1190,29 @@ export const AppCollectorModal: React.FC<AppCollectorModalProps> = ({
                       <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
                         App Type
                       </label>
-                      <select
+                      <ModernSelect
+                        ariaLabel="App type"
                         value={newAppCategory}
-                        onChange={(e) => setNewAppCategory(e.target.value as AppCategory)}
-                        className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-800 dark:text-slate-200"
-                      >
-                        <option value="upi">UPI & Wallet App</option>
-                        <option value="food">Food & Delivery App</option>
-                        <option value="shopping">Shopping App</option>
-                        <option value="other">Other Payment App</option>
-                      </select>
+                        onChange={(val) => setNewAppCategory(val as AppCategory)}
+                        options={[
+                          { value: 'upi', label: 'UPI & Wallet App' },
+                          { value: 'food', label: 'Food & Delivery App' },
+                          { value: 'shopping', label: 'Shopping App' },
+                          { value: 'other', label: 'Other Payment App' }
+                        ]}
+                      />
                     </div>
 
                     <div className="space-y-1.5">
                       <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
                         Default Payment Method
                       </label>
-                      <select
+                      <ModernSelect
+                        ariaLabel="Default payment method"
                         value={newAppPaymentMethod}
-                        onChange={(e) => setNewAppPaymentMethod(e.target.value)}
-                        className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-800 dark:text-slate-200"
-                      >
-                        {PAYMENT_METHODS.map((pm) => (
-                          <option key={pm} value={pm}>
-                            {pm}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={setNewAppPaymentMethod}
+                        options={PAYMENT_METHODS}
+                      />
                     </div>
                   </div>
 
@@ -1225,17 +1220,12 @@ export const AppCollectorModal: React.FC<AppCollectorModalProps> = ({
                     <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
                       Default Expense Category
                     </label>
-                    <select
+                    <ModernSelect
+                      ariaLabel="Default expense category"
                       value={newAppLedgerCategory}
-                      onChange={(e) => setNewAppLedgerCategory(e.target.value)}
-                      className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-800 dark:text-slate-200"
-                    >
-                      {LEDGER_CATEGORIES.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={setNewAppLedgerCategory}
+                      options={LEDGER_CATEGORIES}
+                    />
                   </div>
 
                   <div className="space-y-1.5">

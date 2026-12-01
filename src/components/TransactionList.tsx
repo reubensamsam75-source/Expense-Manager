@@ -6,6 +6,7 @@
 import React, { useState, useMemo } from 'react';
 import { Transaction, Currency } from '../types';
 import { LucideIcon } from './LucideIcon';
+import { ModernSelect } from './ModernSelect';
 import { CATEGORY_STYLES } from '../utils/mockData';
 import { formatAmount } from '../utils/currency';
 import { FinancialCalendar } from './FinancialCalendar';
@@ -138,45 +139,47 @@ export const TransactionList: React.FC<TransactionListProps> = ({ transactions, 
           </div>
 
           {/* Filters Bar */}
-          <div className="grid grid-cols-3 gap-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
             {/* Type Filter */}
-            <select
+            <ModernSelect
               id="filter-type-select"
+              size="sm"
+              ariaLabel="Filter by transaction type"
               value={selectedType}
-              onChange={(e) => { setSelectedType(e.target.value as any); setVisibleCount(8); }}
-              className="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 focus:outline-none font-medium"
-            >
-              <option value="all">All Types</option>
-              <option value="expense">Expenses Only</option>
-              <option value="income">Income Only</option>
-              <option value="recurring">Recurring Only (🔁)</option>
-            </select>
+              onChange={(val) => { setSelectedType(val as any); setVisibleCount(8); }}
+              options={[
+                { value: 'all', label: 'All Types' },
+                { value: 'expense', label: 'Expenses Only' },
+                { value: 'income', label: 'Income Only' },
+                { value: 'recurring', label: 'Recurring Only' }
+              ]}
+            />
 
             {/* Category Filter */}
-            <select
+            <ModernSelect
               id="filter-category-select"
+              size="sm"
+              ariaLabel="Filter by category"
               value={selectedCategory}
-              onChange={(e) => { setSelectedCategory(e.target.value); setVisibleCount(8); }}
-              className="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 focus:outline-none font-medium"
-            >
-              <option value="all">All Categories</option>
-              {categories.filter(c => c !== 'all').map(cat => (
-                <option key={cat} value={cat}>{cat}</option>
-              ))}
-            </select>
+              onChange={(val) => { setSelectedCategory(val); setVisibleCount(8); }}
+              options={[
+                { value: 'all', label: 'All Categories' },
+                ...categories.filter((c) => c !== 'all').map((cat) => ({ value: cat, label: cat }))
+              ]}
+            />
 
             {/* Payment Filter */}
-            <select
+            <ModernSelect
               id="filter-payment-select"
+              size="sm"
+              ariaLabel="Filter by payment method"
               value={selectedPayment}
-              onChange={(e) => { setSelectedPayment(e.target.value); setVisibleCount(8); }}
-              className="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 focus:outline-none font-medium"
-            >
-              <option value="all">All Methods</option>
-              {paymentMethods.filter(p => p !== 'all').map(pm => (
-                <option key={pm} value={pm}>{pm}</option>
-              ))}
-            </select>
+              onChange={(val) => { setSelectedPayment(val); setVisibleCount(8); }}
+              options={[
+                { value: 'all', label: 'All Methods' },
+                ...paymentMethods.filter((p) => p !== 'all').map((pm) => ({ value: pm, label: pm }))
+              ]}
+            />
           </div>
 
           {/* Transactions List */}

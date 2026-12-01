@@ -7,6 +7,7 @@ import React, { useState, useRef } from 'react';
 import * as XLSX from 'xlsx';
 import { Transaction } from '../types';
 import { LucideIcon } from './LucideIcon';
+import { ModernSelect } from './ModernSelect';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface ExcelImportModalProps {
@@ -356,14 +357,15 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
                       <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                       Amount Column
                     </label>
-                    <select
+                    <ModernSelect
+                      ariaLabel="Amount column"
                       value={amountCol}
-                      onChange={(e) => setAmountCol(e.target.value)}
-                      className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-medium"
-                    >
-                      <option value="">-- Select Column --</option>
-                      {headers.map(h => <option key={h} value={h}>{h}</option>)}
-                    </select>
+                      onChange={setAmountCol}
+                      options={[
+                        { value: '', label: '-- Select Column --' },
+                        ...headers.map((h) => ({ value: h, label: h }))
+                      ]}
+                    />
                   </div>
 
                   {/* Date (Required) */}
@@ -372,14 +374,15 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
                       <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                       Date Column
                     </label>
-                    <select
+                    <ModernSelect
+                      ariaLabel="Date column"
                       value={dateCol}
-                      onChange={(e) => setDateCol(e.target.value)}
-                      className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-medium"
-                    >
-                      <option value="">-- Select Column --</option>
-                      {headers.map(h => <option key={h} value={h}>{h}</option>)}
-                    </select>
+                      onChange={setDateCol}
+                      options={[
+                        { value: '', label: '-- Select Column --' },
+                        ...headers.map((h) => ({ value: h, label: h }))
+                      ]}
+                    />
                   </div>
 
                   {/* Description (Required) */}
@@ -388,53 +391,57 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
                       <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                       Description / Merchant Column
                     </label>
-                    <select
+                    <ModernSelect
+                      ariaLabel="Description column"
                       value={descCol}
-                      onChange={(e) => setDescCol(e.target.value)}
-                      className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-medium"
-                    >
-                      <option value="">-- Select Column --</option>
-                      {headers.map(h => <option key={h} value={h}>{h}</option>)}
-                    </select>
+                      onChange={setDescCol}
+                      options={[
+                        { value: '', label: '-- Select Column --' },
+                        ...headers.map((h) => ({ value: h, label: h }))
+                      ]}
+                    />
                   </div>
 
                   {/* Category (Optional) */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-slate-500">Category Column (Optional)</label>
-                    <select
+                    <ModernSelect
+                      ariaLabel="Category column"
                       value={categoryCol}
-                      onChange={(e) => setCategoryCol(e.target.value)}
-                      className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-medium"
-                    >
-                      <option value="">-- Skip Column (Use Heuristics) --</option>
-                      {headers.map(h => <option key={h} value={h}>{h}</option>)}
-                    </select>
+                      onChange={setCategoryCol}
+                      options={[
+                        { value: '', label: '-- Skip Column (Use Heuristics) --' },
+                        ...headers.map((h) => ({ value: h, label: h }))
+                      ]}
+                    />
                   </div>
 
                   {/* Payment Method (Optional) */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-slate-500">Payment Method (Optional)</label>
-                    <select
+                    <ModernSelect
+                      ariaLabel="Payment method column"
                       value={paymentCol}
-                      onChange={(e) => setPaymentCol(e.target.value)}
-                      className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-medium"
-                    >
-                      <option value="">-- Skip (Default to Credit/Debit) --</option>
-                      {headers.map(h => <option key={h} value={h}>{h}</option>)}
-                    </select>
+                      onChange={setPaymentCol}
+                      options={[
+                        { value: '', label: '-- Skip (Default to Credit/Debit) --' },
+                        ...headers.map((h) => ({ value: h, label: h }))
+                      ]}
+                    />
                   </div>
 
                   {/* Flow Direction Type (Optional) */}
                   <div className="space-y-1.5 col-span-2">
                     <label className="text-xs font-medium text-slate-500">Transaction Type Column (Optional)</label>
-                    <select
+                    <ModernSelect
+                      ariaLabel="Transaction type column"
                       value={typeCol}
-                      onChange={(e) => setTypeCol(e.target.value)}
-                      className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-medium"
-                    >
-                      <option value="">-- Skip (Identify automatically via values) --</option>
-                      {headers.map(h => <option key={h} value={h}>{h}</option>)}
-                    </select>
+                      onChange={setTypeCol}
+                      options={[
+                        { value: '', label: '-- Skip (Identify automatically via values) --' },
+                        ...headers.map((h) => ({ value: h, label: h }))
+                      ]}
+                    />
                   </div>
                 </div>
 

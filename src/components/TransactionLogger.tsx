@@ -7,6 +7,7 @@ import React, { useState, useMemo } from 'react';
 import { Transaction, ParsedTransaction, Currency, TimeframePeriod, CollectedAppTransaction } from '../types';
 import { LucideIcon } from './LucideIcon';
 import { ReceiptScanner } from './ReceiptScanner';
+import { ModernSelect } from './ModernSelect';
 import { formatAmount } from '../utils/currency';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../utils/mockData';
 import { getNextOccurrenceDate, formatReadableDate } from '../utils/dateUtils';
@@ -520,15 +521,13 @@ export const TransactionLogger: React.FC<TransactionLoggerProps> = ({ onAddTrans
                     </div>
                     <div className="space-y-1">
                       <span className="text-[11px] text-slate-400 uppercase font-semibold">Category</span>
-                      <select
+                      <ModernSelect
+                        size="sm"
+                        ariaLabel="Parsed category"
                         value={parsedPreview.category}
-                        onChange={(e) => setParsedPreview({ ...parsedPreview, category: e.target.value })}
-                        className="w-full px-2 py-1 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 font-medium"
-                      >
-                        {(parsedPreview.type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES).map((cat) => (
-                          <option key={cat} value={cat}>{cat}</option>
-                        ))}
-                      </select>
+                        onChange={(val) => setParsedPreview({ ...parsedPreview, category: val })}
+                        options={parsedPreview.type === 'income' ? [...INCOME_CATEGORIES] : [...EXPENSE_CATEGORIES]}
+                      />
                     </div>
                     <div className="space-y-1 text-right">
                       <span className="text-[11px] text-slate-400 uppercase font-semibold">Date</span>
@@ -694,30 +693,30 @@ export const TransactionLogger: React.FC<TransactionLoggerProps> = ({ onAddTrans
                         </div>
 
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                          <select
+                          <ModernSelect
+                            size="sm"
+                            ariaLabel="Transaction type"
                             value={item.type}
-                            onChange={(e) =>
+                            onChange={(val) =>
                               handleUpdateScannedItem(item.tempId, {
-                                type: e.target.value as 'income' | 'expense'
+                                type: val as 'income' | 'expense'
                               })
                             }
-                            className="px-2 py-1.5 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 font-semibold"
-                          >
-                            <option value="expense">Expense</option>
-                            <option value="income">Income</option>
-                          </select>
+                            options={[
+                              { value: 'expense', label: 'Expense' },
+                              { value: 'income', label: 'Income' }
+                            ]}
+                          />
 
-                          <select
+                          <ModernSelect
+                            size="sm"
+                            ariaLabel="Transaction category"
                             value={item.category}
-                            onChange={(e) =>
-                              handleUpdateScannedItem(item.tempId, { category: e.target.value })
+                            onChange={(val) =>
+                              handleUpdateScannedItem(item.tempId, { category: val })
                             }
-                            className="px-2 py-1.5 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 font-medium"
-                          >
-                            {catList.map((cat) => (
-                              <option key={cat} value={cat}>{cat}</option>
-                            ))}
-                          </select>
+                            options={[...catList]}
+                          />
 
                           <input
                             type="date"
@@ -728,17 +727,15 @@ export const TransactionLogger: React.FC<TransactionLoggerProps> = ({ onAddTrans
                             className="px-2 py-1.5 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 font-mono"
                           />
 
-                          <select
+                          <ModernSelect
+                            size="sm"
+                            ariaLabel="Payment method"
                             value={item.paymentMethod}
-                            onChange={(e) =>
-                              handleUpdateScannedItem(item.tempId, { paymentMethod: e.target.value })
+                            onChange={(val) =>
+                              handleUpdateScannedItem(item.tempId, { paymentMethod: val })
                             }
-                            className="px-2 py-1.5 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 font-medium"
-                          >
-                            {paymentMethods.map((pm) => (
-                              <option key={pm} value={pm}>{pm}</option>
-                            ))}
-                          </select>
+                            options={paymentMethods}
+                          />
                         </div>
                       </div>
                     );
@@ -870,16 +867,13 @@ export const TransactionLogger: React.FC<TransactionLoggerProps> = ({ onAddTrans
                 <label className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   {type === 'income' ? 'Income Category' : 'Expense Category'}
                 </label>
-                <select
+                <ModernSelect
                   id="manual-input-category"
+                  ariaLabel={type === 'income' ? 'Income Category' : 'Expense Category'}
                   value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 dark:text-slate-200 font-medium"
-                >
-                  {activeCategoryOptions.map((cat) => (
-                    <option key={cat} value={cat}>{cat}</option>
-                  ))}
-                </select>
+                  onChange={setCategory}
+                  options={[...activeCategoryOptions]}
+                />
               </div>
             </div>
 
@@ -913,16 +907,13 @@ export const TransactionLogger: React.FC<TransactionLoggerProps> = ({ onAddTrans
 
               <div className="space-y-1.5">
                 <label className="text-xs font-medium text-slate-500 dark:text-slate-400">Payment Method</label>
-                <select
+                <ModernSelect
                   id="manual-input-payment-method"
+                  ariaLabel="Payment Method"
                   value={paymentMethod}
-                  onChange={(e) => setPaymentMethod(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 dark:text-slate-200 font-medium"
-                >
-                  {paymentMethods.map((pm) => (
-                    <option key={pm} value={pm}>{pm}</option>
-                  ))}
-                </select>
+                  onChange={setPaymentMethod}
+                  options={paymentMethods}
+                />
               </div>
             </div>
 

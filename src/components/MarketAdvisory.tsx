@@ -7,6 +7,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Currency } from '../types';
 import { formatAmount } from '../utils/currency';
 import { LucideIcon } from './LucideIcon';
+import { ModernSelect } from './ModernSelect';
 
 interface MarketAdvisoryProps {
   netSavings: number;
@@ -245,17 +246,17 @@ export const MarketAdvisory: React.FC<MarketAdvisoryProps> = ({
                   <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Investment Vehicle / Fund
                   </label>
-                  <select
+                  <ModernSelect
+                    size="sm"
+                    ariaLabel="Investment Vehicle or Fund"
                     value={selectedFundId}
-                    onChange={(e) => setSelectedFundId(e.target.value)}
-                    className="w-full p-1.5 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200 font-medium focus:outline-none"
-                  >
-                    {funds.map(f => (
-                      <option key={f.id} value={f.id}>
-                        {f.name} ({f.apy}%)
-                      </option>
-                    ))}
-                  </select>
+                    onChange={setSelectedFundId}
+                    options={funds.map((f) => ({
+                      value: f.id,
+                      label: f.name,
+                      badge: `${f.apy}%`
+                    }))}
+                  />
                 </div>
               </div>
 
